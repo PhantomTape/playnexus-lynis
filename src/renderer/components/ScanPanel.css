@@ -1,0 +1,260 @@
+.scan-panel {
+  padding: 28px;
+  overflow-y: auto;
+  max-height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 26px;
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+}
+
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: rgba(100, 200, 255, 0.95);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.fortress-input {
+  padding: 14px 18px;
+  background: rgba(5, 5, 16, 0.9);
+  border: 1.5px solid rgba(0, 150, 255, 0.5);
+  border-radius: 10px;
+  color: #64c8ff;
+  font-size: 14px;
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.fortress-input:focus {
+  outline: none;
+  border-color: rgba(0, 200, 255, 0.9);
+  box-shadow: 
+    0 0 30px rgba(0, 150, 255, 0.6),
+    inset 0 0 25px rgba(0, 150, 255, 0.1);
+  background: rgba(5, 5, 16, 0.95);
+}
+
+.fortress-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: rgba(100, 200, 255, 0.95);
+  font-size: 14px;
+  font-family: 'Rajdhani', sans-serif;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+}
+
+.checkbox-label:hover {
+  background: rgba(0, 150, 255, 0.12);
+  border-color: rgba(0, 150, 255, 0.4);
+}
+
+.fortress-checkbox {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  background: rgba(5, 5, 16, 0.9);
+  border: 2px solid rgba(0, 150, 255, 0.6);
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 150, 255, 0.4);
+}
+
+.fortress-checkbox:checked {
+  background: rgba(0, 150, 255, 0.25);
+  border-color: #0096ff;
+  box-shadow: 
+    0 0 25px rgba(0, 150, 255, 0.8),
+    inset 0 0 15px rgba(0, 150, 255, 0.2);
+}
+
+.fortress-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #64c8ff;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0, 200, 255, 0.9);
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  background: rgba(5, 5, 16, 0.9);
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 150, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(5, 5, 16, 0.95);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 150, 255, 0.4);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #0096ff 0%,
+    #64c8ff 50%,
+    #00c8ff 100%
+  );
+  border-radius: 6px;
+  transition: width 0.3s ease;
+  box-shadow: 
+    0 0 25px rgba(0, 150, 255, 0.9),
+    inset 0 0 15px rgba(255, 255, 255, 0.25);
+  animation: progress-shield 2.5s ease-in-out infinite;
+}
+
+@keyframes progress-shield {
+  0%, 100% { 
+    box-shadow: 
+      0 0 25px rgba(0, 150, 255, 0.9),
+      inset 0 0 15px rgba(255, 255, 255, 0.25);
+  }
+  50% { 
+    box-shadow: 
+      0 0 40px rgba(0, 150, 255, 1),
+      inset 0 0 25px rgba(255, 255, 255, 0.35);
+  }
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #64c8ff;
+  font-weight: 700;
+  min-width: 55px;
+  text-align: right;
+  font-family: 'Rajdhani', sans-serif;
+  text-shadow: 0 0 15px rgba(0, 150, 255, 0.9);
+}
+
+.scan-button {
+  padding: 18px 36px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 150, 255, 0.25),
+    rgba(100, 200, 255, 0.2)
+  );
+  border: 2px solid rgba(0, 150, 255, 0.7);
+  border-radius: 12px;
+  color: #64c8ff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 30px rgba(0, 150, 255, 0.5),
+    inset 0 0 25px rgba(0, 150, 255, 0.12);
+}
+
+.scan-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 150, 255, 0.6),
+    rgba(100, 200, 255, 0.5)
+  );
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.scan-button:hover::before {
+  width: 450px;
+  height: 450px;
+}
+
+.scan-button:hover {
+  border-color: rgba(0, 200, 255, 1);
+  box-shadow: 
+    0 0 60px rgba(0, 150, 255, 1),
+    inset 0 0 40px rgba(0, 150, 255, 0.25);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.scan-button.pulsing {
+  animation: button-shield 2.5s ease-in-out infinite;
+}
+
+@keyframes button-shield {
+  0%, 100% {
+    box-shadow: 
+      0 0 35px rgba(0, 150, 255, 0.7),
+      inset 0 0 25px rgba(0, 150, 255, 0.15);
+    border-color: rgba(0, 150, 255, 0.9);
+  }
+  50% {
+    box-shadow: 
+      0 0 70px rgba(0, 150, 255, 1),
+      inset 0 0 50px rgba(0, 150, 255, 0.3);
+    border-color: #00c8ff;
+  }
+}
+
+.scan-button:active {
+  transform: translateY(0);
+}
